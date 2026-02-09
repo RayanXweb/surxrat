@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SURXRAT V5</title>
+
+<style>
+*{box-sizing:border-box;font-family:Segoe UI,Arial}
+body{
+  margin:0;min-height:100vh;
+  background:radial-gradient(circle at top,#1b1f3b,#070914);
+  display:flex;align-items:center;justify-content:center;color:#fff
+}
+.card{
+  width:360px;
+  background:linear-gradient(180deg,#14172e,#0b0d1a);
+  border-radius:28px;
+  padding:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.75)
+}
+.title{text-align:center}
+.title h1{margin:0;font-size:34px;letter-spacing:3px}
+.title span{color:#2bbcff}
+.subtitle{margin-top:6px;font-size:13px;letter-spacing:2px;opacity:.7}
+
+/* Banner Video */
+.banner{
+  margin:20px 0;height:130px;border-radius:18px;overflow:hidden;
+  background:#000;
+}
+.banner video{
+  width:100%;height:100%;object-fit:cover;
+}
+
+/* Form */
+.field{margin-bottom:18px}
+label{font-size:13px;letter-spacing:1px;opacity:.7}
+.input{
+  margin-top:8px;display:flex;align-items:center;
+  background:#1a1d33;border-radius:16px;padding:14px;
+  border:1px solid rgba(255,255,255,.08)
+}
+.input input{
+  flex:1;background:none;border:none;outline:none;
+  color:#fff;font-size:15px
+}
+
+/* Buttons */
+.btn{
+  margin-top:10px;width:100%;padding:16px;border:none;
+  border-radius:24px;font-size:18px;letter-spacing:3px;
+  font-weight:600;cursor:pointer;color:#fff;
+  background:linear-gradient(90deg,#1ad6ff,#6b3cff);
+  box-shadow:0 15px 40px rgba(60,150,255,.45)
+}
+.btn-outline{
+  margin-top:18px;background:transparent;
+  border:1.5px dashed #1ad6ff;color:#1ad6ff;box-shadow:none
+}
+.status{margin-top:14px;text-align:center;font-size:13px}
+</style>
+
+<!-- Firebase CDN -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+</head>
+
+<body>
+<div class="card">
+
+  <div class="title">
+    <h1>SURXRAT <span>V5</span></h1>
+    <div class="subtitle">APK SADAP JARAK JAUH</div>
+  </div>
+
+  <!-- Banner VIDEO -->
+  <div class="banner">
+    <!-- Ganti URL video sesuai kebutuhan -->
+    <video autoplay muted loop playsinline>
+      <source src="bg.mp4" type="video/mp4">
+      Browser tidak mendukung video
+    </video>
+  </div>
+
+  <div class="field">
+    <label>EMAIL ANDA</label>
+    <div class="input">
+      <input type="email" id="email" placeholder="nama@gmail.com">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>KATA SANDI</label>
+    <div class="input">
+      <input type="password" id="password" placeholder="••••••••">
+    </div>
+  </div>
+
+  <button class="btn" onclick="login()">MASUK</button>
+  <button class="btn btn-outline" onclick="beli()">BELI AKUN SURXRAT</button>
+
+  <div class="status" id="status"></div>
+
+</div>
+
+<script>
+// ======= KONFIGURASI FIREBASE (ISI PUNYA KAMU) =======
+const firebaseConfig = {
+  apiKey: "AIzaSyBPFenWYWdG-CtgMoJmTPzd3OjccoGvyZE",
+  authDomain: "surxrat-v5-50d96.firebaseapp.com",
+  projectId: "surxrat-v5-50d96",
+  storageBucket: "surxrat-v5-50d96.firebasestorage.app",
+  messagingSenderId: "122519995786",
+  appId: "1:122519995786:web:45cc8a892c92297b233473",
+  measurementId: "G-0MBBHN34E2"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// ======= LOGIN (TANPA DAFTAR) =======
+function login(){
+  const email = document.getElementById("email").value;
+  const pass  = document.getElementById("password").value;
+  const status = document.getElementById("status");
+
+  if(!email || !pass){
+    status.style.color="orange";
+    status.innerText="Email dan kata sandi wajib diisi";
+    return;
+  }
+
+  status.style.color="#aaa";
+  status.innerText="Memverifikasi akun...";
+
+  auth.signInWithEmailAndPassword(email, pass)
+    .then(()=>{
+      status.style.color="#1ad6ff";
+      status.innerText="Login berhasil";
+      // contoh redirect:
+      // window.location.href="dashboard.html";
+    })
+    .catch(()=>{
+      status.style.color="red";
+      status.innerText="Akun tidak terdaftar atau sandi salah";
+    });
+}
+
+// ======= BELI AKUN =======
+function beli(){
+  window.location.href = "https://t.me/zidanxstore037";
+}
+</script>
+
+</body>
+</html>
